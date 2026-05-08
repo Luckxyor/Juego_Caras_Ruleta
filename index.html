@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruleta de Caras</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="roulette-container">
+            <div class="pointer"></div>
+            <div class="roulette">
+                <canvas class="roulette-canvas" id="rouletteCanvas"></canvas>
+            </div>
+            <button id="spinBtn" class="center-btn"></button>
+        </div>
+
+        <div class="controls">
+            <button id="resetBtn">🔄️</button>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <button class="close-btn" id="closeBtn">&times;</button>
+            <img id="modalImage" class="modal-image" src="" alt="Resultado">
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
