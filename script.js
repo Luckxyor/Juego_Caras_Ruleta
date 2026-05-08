@@ -6,6 +6,7 @@ const resetBtn = document.getElementById('resetBtn');
 const modal = document.getElementById('modal');
 const closeBtn = document.getElementById('closeBtn');
 const modalImage = document.getElementById('modalImage');
+const audioGiro = document.getElementById('audioGiro');
 
 let images = [];
 let imagePaths = [];
@@ -59,6 +60,7 @@ async function loadImages() {
     }
     
     resizeCanvas();
+
 }
 
 // Dibujar la ruleta
@@ -114,6 +116,11 @@ async function spin() {
 
     isSpinning = true;
     spinBtn.disabled = true;
+    
+    // Reproducir audio de giro
+    audioGiro.volume = 1.0; // Volumen máximo
+    audioGiro.currentTime = 0;
+    audioGiro.play().catch(err => console.log('Audio de giro no disponible:', err));
 
     const spins = 5;
     const randomDegrees = Math.random() * 360;
@@ -257,6 +264,10 @@ function applyInertia(initialVelocity) {
     isSpinning = true;
     spinBtn.disabled = true;
     
+    // Reproducir audio de giro
+    audioGiro.currentTime = 0;
+    audioGiro.play().catch(err => console.log('Audio de giro no disponible:', err));
+    
     let velocity = 8; // Velocidad inicial constante para giro automático (más baja)
     const acceleration = 1.05; // Factor de aceleración (más lento)
     const maxVelocity = 20; // Velocidad máxima (mucho más baja)
@@ -363,6 +374,7 @@ document.addEventListener('touchend', (e) => {
 function reset() {
     if (isSpinning) return;
     currentRotation = 0;
+
     loadImages();
     spinBtn.disabled = false;
     closeModal();
